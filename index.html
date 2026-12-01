@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spanisch-Training Klasse 7</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vollkorn:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+[hidden]{display:none!important}body{margin:0}img{max-width:100%}
+:root{
+  --bg:#f3f5f6; --surface:#ffffff; --ink:#1d2730; --muted:#5b6872; --line:#d5dde2;
+  --accent:#2b4c8c; --accent-soft:#e3eaf7; --gold:#a4741c;
+  --ok:#2f7a45; --ok-soft:#e2f2e6; --bad:#b23a32; --bad-soft:#f8e3e1;
+  --display:"Vollkorn", Georgia, "Times New Roman", serif;
+  --body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131a20; --surface:#1b242c; --ink:#e4eaee; --muted:#9aa8b2; --line:#2e3a44;
+  --accent:#8eaee8; --accent-soft:#22324d; --gold:#e0b45a;
+  --ok:#6cc58a; --ok-soft:#1d3426; --bad:#ee8a82; --bad-soft:#3d2120; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131a20; --surface:#1b242c; --ink:#e4eaee; --muted:#9aa8b2; --line:#2e3a44;
+  --accent:#8eaee8; --accent-soft:#22324d; --gold:#e0b45a;
+  --ok:#6cc58a; --ok-soft:#1d3426; --bad:#ee8a82; --bad-soft:#3d2120; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:2rem}
+h2{font-size:1.5rem;margin-bottom:.4rem}
+.eyebrow{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.lead{color:var(--muted);margin:.5rem 0 0}
+header{display:grid;gap:.25rem;margin-bottom:1.2rem}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;margin-bottom:1.4rem}
+nav button{flex:0 0 auto;font:600 .92rem var(--body);padding:.45rem .8rem;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+nav button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+nav button .s{font-variant-numeric:tabular-nums;opacity:.8;font-weight:400;margin-left:.3rem}
+.intro{color:var(--muted);margin:0 0 1.2rem}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+.q .num{font-size:.8rem;color:var(--muted);font-weight:600;letter-spacing:.04em}
+.q .tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-left:.4rem}
+.q p.qt{margin:.25rem 0 .7rem;font-weight:600}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:.6rem;align-items:flex-start;text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.55rem .75rem;cursor:pointer;width:100%}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .k{font-weight:700;color:var(--muted);min-width:1.2rem}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:.7rem}
+.btn{font:600 .95rem var(--body);padding:.5rem .95rem;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--surface);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:default}
+input[type=text],select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.45rem .6rem}
+input[type=text]{min-width:0;flex:1 1 200px}
+textarea{width:100%;min-height:110px;resize:vertical}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.fb{margin-top:.7rem;padding:.6rem .8rem;border-radius:8px;font-size:.95rem}
+.fb.ok{background:var(--ok-soft);border-left:4px solid var(--ok)}
+.fb.no{background:var(--bad-soft);border-left:4px solid var(--bad)}
+.fb.info{background:var(--accent-soft);border-left:4px solid var(--accent)}
+.fb b.v{display:block;margin-bottom:.15rem}
+.fb .warn{display:block;margin-top:.3rem;color:var(--gold);font-weight:600}
+.order-item{display:flex;gap:.6rem;align-items:center;padding:.35rem 0}
+.order-item select{flex:0 0 auto}
+.score{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:1.6rem 0 0;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:baseline}
+.score .big{font-family:var(--display);font-size:1.6rem;font-variant-numeric:tabular-nums}
+.score .hint{color:var(--muted);font-size:.92rem;flex-basis:100%}
+.model{white-space:normal}
+.model ul{margin:.3rem 0 .2rem;padding-left:1.2rem}
+.model p{margin:.3rem 0}
+.grade{font-size:.9rem;color:var(--muted);margin-top:.4rem}
+.selfrate{display:flex;gap:6px;flex-wrap:wrap;margin-top:.6rem}
+.selfrate button{font:600 .85rem var(--body);padding:.35rem .7rem;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.selfrate button.on{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+.audio{margin:0 0 .8rem}
+.audio .note{font-size:.85rem;color:var(--muted);flex-basis:100%}
+details.tx{margin:-.3rem 0 .8rem;font-size:.95rem}
+details.tx summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:.88rem}
+details.tx div{margin-top:.4rem;padding:.5rem .7rem;border-left:3px solid var(--gold);background:var(--bg);border-radius:6px;font-style:italic}
+footer{color:var(--muted);font-size:.88rem;margin-top:2rem;border-top:1px solid var(--line);padding-top:1rem}
+@media (prefers-reduced-motion:no-preference){.fb{animation:pop .18s ease-out}@keyframes pop{from{transform:translateY(-3px);opacity:.4}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Spanisch · Klasse 7 · Klassenarbeit am Mi, 2.12.2026</span>
+    <h1>¿Qué vas a hacer el fin de semana?</h1>
+    <p class="lead">Fünf Übungsrunden zur Checkliste: Hörverstehen, ir a + Infinitiv, Adjektive und Schule, Hobbys · Wochentage · Wetter, und zum Schluss eine Probearbeit mit Schreibaufgaben. Antworten werden sofort geprüft; jede Antwort hat eine Erklärung.</p>
+  </header>
+  <nav id="tabs" role="tablist"></nav>
+  <main id="panel"></main>
+  <div id="score"></div>
+  <footer>
+    Grundlage: Checkliste zur Klassenarbeit Spa1, KA 2 (Hörverstehen; futuro con ir a + infinitivo; concordancia de los adjetivos; Hobbys und Aktivitäten; Wochentage und Wetter; Unidad 2 primer paso; Schreiben über Schule, Wetter und Wochenendpläne). Die Buchseiten (libro S. 20 Nr. 2–4, S. 21 Nr. 5), die Vokabelkopie und die Vokabeln von Unidad 2 lagen nicht vor. Die Aufgaben folgen deshalb dem üblichen Anfänger-Wortschatz (Niveau A1) zu diesen Themen. Bitte die Buchaufgaben und die Vokabelliste trotzdem noch einmal durchgehen.<br>
+    Hörtexte: Sie werden von der Sprachausgabe des Browsers vorgelesen. Klingt die Stimme nicht spanisch, kann jemand den Text vorlesen (er steht unter „Text anzeigen“).<br>
+    Notenhinweis: Die Prozent-Einschätzung ist nur eine grobe Orientierung, keine offizielle Notentabelle.
+  </footer>
+</div>
+
+<script>
+const QUIZZES = [
+{ id:"hoeren", title:"1 · Hörverstehen", short:"Hören",
+  intro:"Checkliste Punkt 1: Hörverstehen. Drück auf ▶ Anhören (so oft du willst, in der Arbeit hörst du meistens zweimal). Lies den Text erst nach dem Antworten. Für eine 1,3 musst du auch Details verstehen: Tage, Uhrzeiten, Gründe mit „porque“.",
+  qs:[
+  {t:"mc", audio:"Hola, me llamo Lucía. Hoy es lunes y hace mucho frío. Por la tarde voy a jugar al baloncesto con mis amigos.", q:"Welcher Tag ist heute bei Lucía?", o:["Montag","Dienstag","Mittwoch","Samstag"], a:0, ex:"„Hoy es lunes“ = Heute ist Montag. Merke: lunes (Mo), martes (Di), miércoles (Mi), jueves (Do), viernes (Fr), sábado (Sa), domingo (So)."},
+  {t:"mc", audio:"Hola, me llamo Lucía. Hoy es lunes y hace mucho frío. Por la tarde voy a jugar al baloncesto con mis amigos.", q:"Was macht Lucía heute Nachmittag?", o:["Sie spielt mit Freunden Basketball.","Sie spielt mit Freunden Fußball.","Sie geht mit Freunden schwimmen.","Sie macht mit Freunden Hausaufgaben."], a:0, ex:"„Por la tarde voy a jugar al baloncesto con mis amigos.“ por la tarde = am Nachmittag, el baloncesto = Basketball (Fußball wäre el fútbol)."},
+  {t:"mc", audio:"El sábado voy a ir a la playa con mi familia porque va a hacer sol y calor.", q:"Was macht die Person am Samstag, und warum?", o:["Sie fährt mit der Familie an den Strand, weil es sonnig und warm wird.","Sie fährt mit Freunden in die Berge, weil es schneien wird.","Sie bleibt zu Hause, weil es regnen wird.","Sie geht mit der Familie ins Kino, weil es kalt wird."], a:0, ex:"la playa = der Strand, porque = weil, va a hacer sol y calor = es wird sonnig und heiß. Achtung: „va a hacer“ ist auch ir a + Infinitiv, nur für das Wetter."},
+  {t:"multi", audio:"Hoy en Madrid hace sol. En Barcelona llueve y en Bilbao hace viento. En Sevilla hace mucho calor: treinta y cinco grados.", q:"Wetterbericht: Welche Aussagen stimmen? (mehrere richtig)", o:["In Madrid scheint die Sonne.","In Barcelona regnet es.","In Bilbao schneit es.","In Sevilla ist es sehr heiß (35 Grad).","In Barcelona ist es windig."], a:[0,1,3], ex:"Madrid: hace sol (Sonne). Barcelona: llueve (es regnet). Bilbao: hace viento (windig), nicht nieva (es schneit). Sevilla: hace mucho calor, treinta y cinco grados = 35 Grad."},
+  {t:"tf", audio:"— Pablo, ¿qué vas a hacer el fin de semana? | — El sábado voy a ver una película con mi hermana. Y el domingo voy a montar en bici. | — ¡Qué guay! Yo voy a hacer los deberes.", q:"Pablo fährt am Sonntag Fahrrad.", a:true, ex:"Richtig: „el domingo voy a montar en bici“ = am Sonntag werde ich Fahrrad fahren. Am Samstag schaut er mit seiner Schwester einen Film (ver una película)."},
+  {t:"tf", audio:"— Pablo, ¿qué vas a hacer el fin de semana? | — El sábado voy a ver una película con mi hermana. Y el domingo voy a montar en bici. | — ¡Qué guay! Yo voy a hacer los deberes.", q:"Pablos Freundin fährt am Wochenende auch Fahrrad.", a:false, ex:"Falsch. Sie sagt „Yo voy a hacer los deberes“ = Ich werde die Hausaufgaben machen. „¡Qué guay!“ heißt nur „Wie cool!“."},
+  {t:"mc", audio:"Mi instituto es grande y moderno. Las clases son interesantes, pero los profesores son un poco estrictos. Mi asignatura favorita es inglés.", q:"Wie beschreibt die Person ihre Schule und ihre Lehrer?", o:["Schule groß und modern, Lehrer etwas streng","Schule klein und alt, Lehrer sehr nett","Schule groß und alt, Lehrer etwas streng","Schule modern, aber klein, Lehrer lustig"], a:0, ex:"grande y moderno = groß und modern. „los profesores son un poco estrictos“ = die Lehrer sind ein bisschen streng. „pero“ (aber) kündigt hier das Negative an."},
+  {t:"fill", audio:"Mi instituto es grande y moderno. Las clases son interesantes, pero los profesores son un poco estrictos. Mi asignatura favorita es inglés.", q:"Was ist das Lieblingsfach der Person? Schreib das spanische Wort.", acc:["inglés","el inglés"], ex:"inglés (Englisch). Mi asignatura favorita = mein Lieblingsfach. Weitere Fächer: alemán, español, matemáticas, historia, música, educación física."},
+  {t:"mc", audio:"Los martes y los jueves tengo clase de música. Los miércoles por la tarde voy a natación.", q:"An welchen Tagen hat die Person Musik?", o:["Dienstag und Donnerstag","Montag und Mittwoch","Mittwoch und Freitag","Dienstag und Mittwoch"], a:0, ex:"los martes y los jueves = dienstags und donnerstags. „los“ + Wochentag heißt: jede Woche an diesem Tag. Verwechslungsgefahr: martes (Di) und miércoles (Mi)."},
+  {t:"mc", audio:"Los martes y los jueves tengo clase de música. Los miércoles por la tarde voy a natación.", q:"Was macht die Person mittwochs am Nachmittag?", o:["Sie geht zum Schwimmen.","Sie hat Musikunterricht.","Sie spielt Fußball.","Sie geht tanzen."], a:0, ex:"„voy a natación“ = ich gehe zum Schwimmen (la natación = das Schwimmen). nadar = schwimmen."},
+  {t:"mc", audio:"Me gusta bailar y escuchar música, pero no me gusta nada hacer deporte.", q:"Was mag die Person überhaupt nicht?", o:["Sport machen","tanzen","Musik hören","lesen"], a:0, ex:"„no me gusta nada hacer deporte“ = ich mag es überhaupt nicht, Sport zu machen. „no … nada“ verstärkt: gar nicht. Bailar (tanzen) und escuchar música (Musik hören) mag sie."},
+  {t:"mc", audio:"— ¿Qué tiempo hace hoy? | — Hace mal tiempo. Está nublado y hace frío. | — Entonces vamos a jugar a los videojuegos en casa.", q:"Wie ist das Wetter, und was machen die beiden?", o:["Schlechtes Wetter, bewölkt und kalt: Sie spielen zu Hause Videospiele.","Gutes Wetter: Sie gehen in den Park.","Es regnet: Sie gehen ins Kino.","Es ist heiß: Sie gehen schwimmen."], a:0, ex:"Hace mal tiempo = schlechtes Wetter, está nublado = bewölkt, hace frío = kalt. entonces = dann/also. vamos a jugar a los videojuegos en casa = wir werden zu Hause Videospiele spielen."},
+  {t:"fill", audio:"Mañana va a llover.", q:"Diktat: Schreib den Satz, den du hörst.", ph:"Satz eintippen", acc:["mañana va a llover"], ex:"Mañana va a llover. = Morgen wird es regnen. llover = regnen (llueve = es regnet). Achte auf ñ und das doppelte ll."},
+  ]},
+
+{ id:"futuro", title:"2 · ir a + Infinitiv", short:"Futuro",
+  intro:"Checkliste Punkt 2: el futuro con ir a + infinitivo (voy a comer un helado). Formel: Form von ir + a + Infinitiv. Für eine 1,3 sitzen alle sechs Formen von ir, und du vergisst das kleine „a“ nie.",
+  qs:[
+  {t:"mc", q:"Yo ___ a comer un helado.", o:["voy","vas","va","vamos"], a:0, ex:"yo voy. Die Formen von ir: voy, vas, va, vamos, vais, van."},
+  {t:"mc", q:"Mis amigos ___ a jugar al fútbol.", o:["van","vais","vamos","va"], a:0, ex:"mis amigos = ellos (sie, Plural) → van."},
+  {t:"fill", q:"¿Tú ___ a venir a la fiesta?", acc:["vas"], ex:"tú vas. Die tú-Form endet fast immer auf -s."},
+  {t:"fill", q:"Nosotros ___ a ver una película.", acc:["vamos"], ex:"nosotros vamos. „¡Vamos!“ kennst du auch als „Los geht’s!“."},
+  {t:"fill", q:"¿Vosotros ___ a estudiar mañana?", acc:["vais"], ex:"vosotros vais (ihr). Diese Form wird oft vergessen."},
+  {t:"multi", q:"Welche Formen von ir sind richtig? (mehrere richtig)", o:["yo voy","tú vas","ella vas","nosotros vamos","vosotros vais","ellos va"], a:[0,1,3,4], ex:"Richtig: yo voy, tú vas, él/ella va, nosotros vamos, vosotros vais, ellos/ellas van. Also: ella va (nicht vas), ellos van (nicht va)."},
+  {t:"tf", q:"„Voy jugar al tenis“ ist genauso richtig wie „Voy a jugar al tenis“.", a:false, ex:"Falsch. Das „a“ zwischen ir und dem Infinitiv ist Pflicht: Voy a jugar al tenis."},
+  {t:"mc", q:"Welcher Satz ist richtig?", o:["El sábado voy a bailar.","El sábado voy bailar.","El sábado voy a bailo.","El sábado va a bailar yo."], a:0, ex:"ir (konjugiert) + a + Infinitiv (Grundform auf -ar, -er, -ir). „bailo“ ist schon konjugiert, das geht hier nicht; zu „yo“ gehört „voy“."},
+  {t:"fill", q:"Übersetze: Ich werde die Hausaufgaben machen.", ph:"ganzer Satz auf Spanisch", acc:["voy a hacer los deberes","yo voy a hacer los deberes","voy a hacer mis deberes","yo voy a hacer mis deberes","voy a hacer deberes"], ex:"(Yo) voy a hacer los deberes. hacer los deberes = die Hausaufgaben machen. „yo“ kann man weglassen, weil „voy“ schon zeigt, wer es ist."},
+  {t:"order", q:"Bring die Satzteile in die richtige Reihenfolge: Am Sonntag werden meine Eltern die Oma besuchen.", items:["El domingo","mis padres","van","a","visitar","a la abuela"], ex:"El domingo mis padres van a visitar a la abuela. Das zweite „a“ (a la abuela) steht, weil man eine Person besucht (persönliches a)."},
+  {t:"mc", q:"Welche Zeitangabe passt NICHT zu ir a + Infinitiv?", o:["ayer","mañana","el fin de semana","esta tarde"], a:0, ex:"ayer = gestern, das ist Vergangenheit. Für die Zukunft: mañana (morgen), el fin de semana (am Wochenende), esta tarde (heute Nachmittag), el próximo lunes (nächsten Montag)."},
+  {t:"fill", q:"Verneine den Satz: Voy a ir al cine.", ph:"verneinter Satz", acc:["no voy a ir al cine","yo no voy a ir al cine"], ex:"No voy a ir al cine. Das „no“ steht vor der Form von ir."},
+  ]},
+
+{ id:"adjektive", title:"3 · Adjektive & Schule", short:"Adjektive",
+  intro:"Checkliste Punkt 2: la concordancia de los adjetivos (la escuela moderna) und Unidad 2 (Schule). Das Adjektiv passt sich an das Nomen an: männlich/weiblich und Einzahl/Mehrzahl. Für eine 1,3 kennst du auch die Sonderfälle auf -e und auf Konsonant.",
+  qs:[
+  {t:"mc", q:"la escuela ___", o:["moderna","moderno","modernos","modernas"], a:0, ex:"la escuela ist weiblich, Einzahl → moderna. Regel: -o (m), -a (f), -os (m Pl.), -as (f Pl.)."},
+  {t:"mc", q:"los profesores ___", o:["simpáticos","simpático","simpática","simpáticas"], a:0, ex:"los profesores = männlich, Mehrzahl → simpáticos. Bei gemischten Gruppen nimmt man auch die männliche Form."},
+  {t:"mc", q:"las asignaturas ___", o:["interesantes","interesante","interesantas","interesantos"], a:0, ex:"Adjektive auf -e haben für männlich und weiblich dieselbe Form. Im Plural nur -s: interesante → interesantes. Genauso: grande, inteligente."},
+  {t:"fill", q:"El patio es grande. Las clases también son ___.", acc:["grandes"], ex:"grande → grandes (Plural: -s anhängen)."},
+  {t:"fill", q:"Mi profesora de español es muy ___ (simpático).", acc:["simpática"], ex:"la profesora = weiblich → simpática. Achte auf den Akzent: simpática."},
+  {t:"fill", q:"Los ejercicios son ___ (difícil).", acc:["difíciles"], ex:"Adjektive auf Konsonant bekommen im Plural -es: difícil → difíciles, azul → azules, genial → geniales."},
+  {t:"tf", q:"„El instituto es muy pequeña.“ ist richtig.", a:false, ex:"Falsch: el instituto ist männlich → El instituto es muy pequeño."},
+  {t:"mc", q:"Wo steht das Adjektiv im Spanischen normalerweise?", o:["hinter dem Nomen: una clase aburrida","vor dem Nomen, wie im Deutschen: una aburrida clase","Das ist egal.","Nur nach „ser“, nie direkt beim Nomen."], a:0, ex:"Normalerweise hinter dem Nomen: una clase aburrida, un libro nuevo, la escuela moderna. Nach ser geht es auch: La clase es aburrida."},
+  {t:"multi", q:"Welche Sätze sind korrekt? (mehrere richtig)", o:["Las chicas son divertidas.","Mi hermano es alta.","Tengo una mochila azul.","Los libros son nuevos.","La profesora es simpático."], a:[0,2,3], ex:"Richtig: divertidas (f Pl.), azul (Adjektive auf -l sind für m und f gleich), nuevos (m Pl.). Falsch: Mi hermano es alto. La profesora es simpática."},
+  {t:"mc", q:"En mi instituto ___ una biblioteca grande.", o:["hay","es","está","tiene"], a:0, ex:"hay = es gibt. En mi instituto hay una biblioteca, un gimnasio, una cafetería … Mit „está“ sagt man, wo etwas ist: La biblioteca está al lado del patio."},
+  {t:"mc", q:"Was heißt „el recreo“?", o:["die Pause","der Schulhof","der Stundenplan","das Klassenzimmer"], a:0, ex:"el recreo = die Pause. el patio = der Schulhof, el horario = der Stundenplan, la clase / el aula = das Klassenzimmer."},
+  {t:"fill", q:"Übersetze: Die Lehrer sind nett.", ph:"ganzer Satz auf Spanisch", acc:["los profesores son simpáticos","los profesores son majos","los profesores son amables","los profes son simpáticos","los profes son majos"], ex:"Los profesores son simpáticos. ser + Adjektiv mit Plural-Endung -os."},
+  ]},
+
+{ id:"vokabeln", title:"4 · Hobbys · Tage · Wetter", short:"Vokabeln",
+  intro:"Checkliste Punkt 2: Hobbys und Aktivitäten, Wochentage und Wetter. Für eine 1,3 kennst du die Wörter nicht nur, sondern kombinierst sie richtig: jugar a / tocar / hacer, und das Wetter mit „hace“.",
+  qs:[
+  {t:"mc", q:"Was heißt „Hace sol.“?", o:["Die Sonne scheint.","Es ist windig.","Es regnet.","Es ist bewölkt."], a:0, ex:"Hace sol = die Sonne scheint. Hace viento = es ist windig, llueve = es regnet, está nublado = es ist bewölkt."},
+  {t:"mc", q:"Wie sagt man „Es regnet.“?", o:["Llueve.","Nieva.","Hace viento.","Está nublado."], a:0, ex:"Llueve (von llover). Nieva = es schneit (von nevar)."},
+  {t:"fill", q:"Es schneit. → ___", acc:["nieva"], ex:"Nieva. Das Wort für Schnee ist la nieve."},
+  {t:"fill", q:"Es ist heiß. → Hace ___.", acc:["calor","mucho calor"], ex:"Hace calor. Das Gegenteil: Hace frío. Zur Verstärkung: hace mucho calor."},
+  {t:"tf", q:"„Es frío.“ ist die richtige Übersetzung für „Es ist kalt.“", a:false, ex:"Falsch. Wetter mit hacer: Hace frío. Ebenso hace calor, hace sol, hace viento, hace buen/mal tiempo."},
+  {t:"order", q:"Bring die Wochentage in die richtige Reihenfolge (Montag zuerst).", items:["lunes","martes","miércoles","jueves","viernes","sábado","domingo"], ex:"Eselsbrücke: lunes (Luna, Mond), martes (Mars), miércoles (Merkur), jueves (Jupiter), viernes (Venus)."},
+  {t:"mc", q:"„Samstags (jeden Samstag) spiele ich Fußball.“", o:["Los sábados juego al fútbol.","En sábado juego al fútbol.","El sábados juego al fútbol.","Sábados yo juego fútbol."], a:0, ex:"los + Wochentag = jeden … (regelmäßig). el sábado = an diesem Samstag (einmal). Im Spanischen steht kein „en“ vor dem Wochentag."},
+  {t:"tf", q:"Wochentage schreibt man im Spanischen groß: Lunes, Martes …", a:false, ex:"Falsch. Wochentage (und Monate) schreibt man klein: el lunes, el martes. Nur am Satzanfang groß."},
+  {t:"fill", q:"Hoy es jueves. Mañana es ___.", acc:["viernes"], ex:"jueves (Do) → viernes (Fr)."},
+  {t:"mc", q:"Welches Verb passt? ___ al baloncesto", o:["jugar","tocar","hacer","montar"], a:0, ex:"jugar a + Spiel/Sportart: jugar al fútbol, jugar al baloncesto, jugar a los videojuegos. (a + el = al)"},
+  {t:"mc", q:"Welches Verb passt? ___ la guitarra", o:["tocar","jugar","hacer","escuchar"], a:0, ex:"tocar + Instrument: tocar la guitarra, tocar el piano. jugar geht bei Instrumenten nicht."},
+  {t:"multi", q:"Welche Kombinationen sind richtig? (mehrere richtig)", o:["jugar al baloncesto","montar en bici","tocar el piano","hacer al fútbol","escuchar música","jugar la guitarra"], a:[0,1,2,4], ex:"Richtig: jugar al baloncesto, montar en bici, tocar el piano, escuchar música. Falsch: jugar al fútbol (nicht hacer), tocar la guitarra (nicht jugar)."},
+  {t:"fill", q:"Ich lese gern. → Me gusta ___.", acc:["leer"], ex:"Me gusta leer. Nach me gusta steht der Infinitiv: me gusta bailar, me gusta nadar."},
+  {t:"mc", q:"Me ___ los videojuegos.", o:["gustan","gusta","gusto","gustas"], a:0, ex:"Bei mehreren Dingen (Plural): me gustan los videojuegos. Bei einer Sache oder einem Verb: me gusta el fútbol, me gusta leer."},
+  ]},
+
+{ id:"probe", title:"5 · Probearbeit", short:"Probe",
+  intro:"Checkliste Punkt 3: Schreiben über die Schule, das Wetter und Pläne für das Wochenende. Sechs Aufgaben wie in der echten Arbeit. Schreib erst selbst, dann Musterlösung zeigen und ehrlich vergleichen. Tipp für Texte: Verbinde Sätze mit y, pero, porque, también, después und benutze Zeitangaben (el sábado, por la mañana, por la tarde).",
+  qs:[
+  {t:"open", tag:"Hörverstehen", audio:"Hola, soy Marcos y vivo en Valencia. Mi instituto es grande y bastante moderno, y tengo muchos amigos allí. Los lunes tengo seis clases. Mi asignatura favorita es educación física, porque me gusta mucho hacer deporte. Este fin de semana va a hacer buen tiempo. El sábado por la mañana voy a jugar al fútbol con mi hermano y por la tarde vamos a ir al cine. El domingo voy a visitar a mis abuelos.", q:"Hör zu und beantworte auf Deutsch: Wo wohnt Marcos? Wie ist seine Schule? Was ist sein Lieblingsfach und warum? Wie wird das Wetter? Was macht er am Samstag und am Sonntag?", model:"<ul><li>Wohnort: Valencia.</li><li>Schule: groß und ziemlich modern, er hat dort viele Freunde; montags sechs Stunden.</li><li>Lieblingsfach: Sport (educación física), weil er sehr gern Sport macht.</li><li>Wetter am Wochenende: gutes Wetter (va a hacer buen tiempo).</li><li>Samstag: vormittags Fußball mit seinem Bruder, nachmittags Kino. Sonntag: Großeltern besuchen.</li></ul>", grade:"2,0: Wohnort, Schule und die Pläne grob richtig. 1,7: auch Begründung (porque …) und Wetter. 1,3: alle Details, auch vormittags/nachmittags, „bastante“ (ziemlich) und die sechs Stunden."},
+  {t:"open", tag:"Grammatik · ir a + Infinitiv", q:"Was machen diese Personen am Wochenende? Schreib je einen Satz mit ir a + Infinitiv: 1. yo, 2. mi madre, 3. nosotros, 4. mis amigos, 5. tú (als Frage).", model:"<ul><li>El sábado voy a jugar al baloncesto.</li><li>Mi madre va a leer un libro.</li><li>El domingo nosotros vamos a montar en bici.</li><li>Mis amigos van a ver una película.</li><li>¿Tú vas a venir a la fiesta?</li></ul>", grade:"2,0: alle Formen von ir richtig, das „a“ immer da. 1,7: abwechslungsreiche Verben und Zeitangaben. 1,3: alles fehlerfrei, auch die Frage mit ¿…? und Akzenten."},
+  {t:"open", tag:"Grammatik · Adjektive", q:"Beschreibe deine Schule in 4 Sätzen. Benutze mindestens 5 verschiedene Adjektive und achte auf die Endungen.", model:"<p>Mi instituto es grande y bastante moderno. Las clases son interesantes, pero a veces un poco aburridas. Mis profesores son simpáticos y la profesora de español es muy divertida. En el instituto hay un patio grande y una biblioteca nueva.</p>", grade:"2,0: fünf Adjektive mit meist richtigen Endungen. 1,7: alle Endungen richtig, auch Plural (interesantes, simpáticos). 1,3: zusätzlich hay, pero, muy/bastante/un poco und Sonderfälle wie grande/grandes fehlerfrei."},
+  {t:"open", tag:"Wortschatz · Wetter und Tage", q:"Schreib einen Wetterbericht für vier Tage dieser Woche (z. B. El lunes …). Für eine 1,3: Benutze für die kommenden Tage ir a + Infinitiv (va a hacer, va a llover).", model:"<ul><li>Hoy es martes y hace frío. Está nublado.</li><li>El miércoles va a llover.</li><li>El jueves va a hacer viento.</li><li>El viernes va a hacer sol, pero va a hacer frío.</li><li>El sábado va a nevar. ¡Qué bien!</li></ul>", grade:"2,0: vier Tage und vier verschiedene Wetterausdrücke richtig. 1,7: Wochentage klein und mit el, hace richtig verwendet. 1,3: Zukunft mit va a hacer / va a llover / va a nevar und Verbindungen mit pero/y."},
+  {t:"open", tag:"Schreiben · Hauptaufgabe", q:"Escribe un e-mail a tu amigo/a de España (ca. 80 palabras). Schreib über: deine Schule (wie sie ist, Lieblingsfach), das Wetter heute, deine Pläne für das Wochenende. Begrüßung und Verabschiedung nicht vergessen.", model:"<p>¡Hola, Lucía!<br>¿Qué tal? Yo estoy bien. Mi instituto en Alemania es bastante grande y moderno. Tengo muchas asignaturas, pero mi asignatura favorita es español, porque los profesores son muy simpáticos y las clases son divertidas. Hoy es miércoles y hace mal tiempo: llueve y hace mucho frío. El fin de semana va a hacer sol. El sábado voy a jugar al fútbol con mis amigos y por la tarde vamos a ver una película. El domingo voy a visitar a mis abuelos. ¿Y tú? ¿Qué vas a hacer el fin de semana?<br>Un abrazo,<br>Leo</p>", grade:"2,0: alle drei Inhalte, verständlich, wenige Fehler, Begrüßung und Gruß. 1,7: Sätze verbunden (y, pero, porque, también), Adjektiv-Endungen und ir a richtig. 1,3: abwechslungsreich (hay, me gusta, Zeitangaben, Begründung mit porque), Rückfrage an den Freund, fast fehlerfrei mit Akzenten."},
+  {t:"open", tag:"Übersetzen", q:"Übersetze ins Spanische: Heute ist Freitag. Es regnet und es ist kalt. Morgen werde ich mit meinen Freunden Basketball spielen. Unsere Schule ist neu und sehr groß, aber die Pausen sind kurz.", model:"<p>Hoy es viernes. Llueve y hace frío. Mañana voy a jugar al baloncesto con mis amigos. Nuestro instituto es nuevo y muy grande, pero los recreos son cortos.</p><ul><li>viernes klein, hace frío (nicht es frío)</li><li>voy a jugar al baloncesto (a + el = al)</li><li>nuevo, grande passen zu instituto; cortos passt zu los recreos (auch: nuestra escuela es nueva)</li></ul>", grade:"2,0: Sinn stimmt, kleine Fehler. 1,7: Wetter mit hace, ir a richtig. 1,3: alle Endungen passend (nuevo/nueva, cortos) und fehlerfrei."},
+  ]}
+];
+
+const LS="spanisch-quiz-v1";
+let state={};
+try{state=JSON.parse(localStorage.getItem(LS)||"{}")||{}}catch(e){state={}}
+function save(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
+let current=QUIZZES[0].id;
+try{const h=location.hash.slice(1); if(QUIZZES.some(q=>q.id===h)) current=h;}catch(e){}
+
+const $=(s,el=document)=>el.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=s=>s.toLowerCase().replace(/[¿?¡!.,;:]/g," ").replace(/\s+/g," ").trim();
+const deacc=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"");
+const L="ABCDEFGHIJ";
+
+/* Sprachausgabe für die Hörtexte. Dialogzeilen sind mit | getrennt und bekommen, wenn möglich, abwechselnd zwei Stimmen. */
+const canSpeak=("speechSynthesis" in window)&&("SpeechSynthesisUtterance" in window);
+let esVoices=[];
+function loadVoices(){try{esVoices=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang));esVoices.sort((a,b)=>(/es[-_]ES/i.test(b.lang)?1:0)-(/es[-_]ES/i.test(a.lang)?1:0))}catch(e){}}
+if(canSpeak){loadVoices();try{speechSynthesis.addEventListener("voiceschanged",loadVoices)}catch(e){}}
+function speak(text,rate){
+  if(!canSpeak) return;
+  try{speechSynthesis.cancel();
+    text.split("|").forEach((ln,k)=>{const u=new SpeechSynthesisUtterance(ln.replace(/^\s*—\s*/,"").trim());u.lang="es-ES";u.rate=rate;
+      if(esVoices.length){u.voice=esVoices[k%Math.min(2,esVoices.length)]} speechSynthesis.speak(u)});
+  }catch(e){}
+}
+
+function seededShuffle(arr,seed){const a=arr.map((v,i)=>i);let s=seed;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function qState(qid,i){state[qid]=state[qid]||{};return state[qid][i]}
+function setQ(qid,i,v){state[qid]=state[qid]||{};state[qid][i]=v;save();renderTabs();renderScore()}
+
+function tally(quiz){
+  let done=0,ok=0,total=0;
+  quiz.qs.forEach((q,i)=>{ if(q.t==="open") return; total++; const s=(state[quiz.id]||{})[i]; if(s&&s.done){done++; if(s.ok) ok++;} });
+  return {done,ok,total};
+}
+function renderTabs(){
+  const nav=$("#tabs"); nav.innerHTML="";
+  QUIZZES.forEach(qz=>{
+    const b=document.createElement("button"); b.setAttribute("role","tab"); b.setAttribute("aria-selected",qz.id===current);
+    const t=tally(qz);
+    b.innerHTML=esc(qz.title)+(t.total?`<span class="s">${t.ok}/${t.total}</span>`:"");
+    b.onclick=()=>{current=qz.id;try{history.replaceState(null,"","#"+qz.id)}catch(e){};render();window.scrollTo({top:0})};
+    nav.appendChild(b);
+  });
+}
+function fb(el,ok,text,info){const d=document.createElement("div");d.className="fb "+(info?"info":ok?"ok":"no");d.innerHTML=(info?"":`<b class="v">${ok?"Richtig!":"Nicht ganz."}</b>`)+text;el.appendChild(d)}
+
+function audioBlock(box,q,done){
+  const r=document.createElement("div");r.className="row audio";
+  const b1=document.createElement("button");b1.className="btn";b1.type="button";b1.textContent="▶ Anhören";b1.onclick=()=>speak(q.audio,0.9);
+  const b2=document.createElement("button");b2.className="btn ghost";b2.type="button";b2.textContent="Langsam";b2.onclick=()=>speak(q.audio,0.65);
+  r.append(b1,b2);
+  if(!canSpeak){b1.disabled=b2.disabled=true;const n=document.createElement("span");n.className="note";n.textContent="Dieser Browser kann nicht vorlesen. Lass dir den Text vorlesen (unter „Text anzeigen“).";r.appendChild(n)}
+  box.appendChild(r);
+  const d=document.createElement("details");d.className="tx";if(done)d.open=true;
+  d.innerHTML=`<summary>${done?"Hörtext":"Text anzeigen (erst nach dem Antworten)"}</summary><div>${q.audio.split("|").map(x=>esc(x.trim())).join("<br>")}</div>`;
+  box.appendChild(d);
+}
+
+function renderQ(quiz,q,i){
+  const box=document.createElement("section"); box.className="q";
+  box.innerHTML=`<div class="num">Aufgabe ${i+1}${q.tag?`<span class="tag">${esc(q.tag)}</span>`:""}</div><p class="qt">${esc(q.q)}</p>`;
+  const s=qState(quiz.id,i)||{};
+  if(q.audio) audioBlock(box,q,!!(s.done||s.shown));
+  if(q.t==="mc"||q.t==="tf"){
+    const opts=q.t==="tf"?["richtig","falsch"]:q.o;
+    const correct=q.t==="tf"?(q.a?0:1):q.a;
+    const order=q.t==="tf"?[0,1]:seededShuffle(opts,i*7+quiz.id.length*13+3);
+    const wrap=document.createElement("div");wrap.className="opts";
+    order.forEach((oi,k)=>{
+      const b=document.createElement("button");b.className="opt";b.type="button";
+      b.innerHTML=`<span class="k">${q.t==="tf"?"":L[k]}</span><span>${esc(opts[oi])}</span>`;
+      if(s.done){b.disabled=true; if(oi===correct) b.classList.add("right"); else if(oi===s.pick) b.classList.add("wrong");}
+      b.onclick=()=>{setQ(quiz.id,i,{done:true,ok:oi===correct,pick:oi});rerender(box,quiz,q,i)};
+      wrap.appendChild(b);
+    });
+    box.appendChild(wrap);
+    if(s.done) fb(box,s.ok,esc(q.ex));
+  }
+  else if(q.t==="multi"){
+    const order=seededShuffle(q.o,i*11+quiz.id.length*5+1);
+    const picked=new Set(s.picks||[]);
+    const wrap=document.createElement("div");wrap.className="opts";
+    order.forEach((oi,k)=>{
+      const b=document.createElement("button");b.className="opt";b.type="button";b.setAttribute("aria-pressed",picked.has(oi));
+      b.innerHTML=`<span class="k">${picked.has(oi)?"☑":"☐"}</span><span>${esc(q.o[oi])}</span>`;
+      if(s.done){b.disabled=true;const c=q.a.includes(oi); if(c) b.classList.add("right"); else if(picked.has(oi)) b.classList.add("wrong");}
+      else{ if(picked.has(oi)) b.classList.add("sel");
+        b.onclick=()=>{picked.has(oi)?picked.delete(oi):picked.add(oi);state[quiz.id]=state[quiz.id]||{};state[quiz.id][i]={picks:[...picked]};save();rerender(box,quiz,q,i)}; }
+      wrap.appendChild(b);
+    });
+    box.appendChild(wrap);
+    if(!s.done){const r=document.createElement("div");r.className="row";const c=document.createElement("button");c.className="btn";c.textContent="Prüfen";c.disabled=!picked.size;
+      c.onclick=()=>{const ok=q.a.length===picked.size&&q.a.every(x=>picked.has(x));setQ(quiz.id,i,{done:true,ok,picks:[...picked]});rerender(box,quiz,q,i)};r.appendChild(c);box.appendChild(r);}
+    else fb(box,s.ok,(s.ok?"":"Grün markiert sind alle richtigen Antworten. ")+esc(q.ex));
+  }
+  else if(q.t==="fill"){
+    const r=document.createElement("div");r.className="row";
+    const inp=document.createElement("input");inp.type="text";inp.id=`f-${quiz.id}-${i}`;inp.placeholder=q.ph||"Wort eintippen";inp.value=s.val||"";inp.autocomplete="off";inp.setAttribute("autocapitalize","off");inp.setAttribute("spellcheck","false");inp.lang="es";inp.disabled=!!s.done;
+    const c=document.createElement("button");c.className="btn";c.textContent="Prüfen";c.disabled=!!s.done;
+    const go=()=>{const v=inp.value; if(!v.trim()) return; const n=norm(v); let ok=q.acc.map(norm).includes(n), warn=false;
+      if(!ok && q.acc.map(a=>deacc(norm(a))).includes(deacc(n))){ok=true;warn=true}
+      setQ(quiz.id,i,{done:true,ok,warn,val:v}); rerender(box,quiz,q,i)};
+    c.onclick=go; inp.onkeydown=e=>{if(e.key==="Enter") go()};
+    r.append(inp,c);
+    if(!s.done){const h=document.createElement("button");h.className="btn ghost";h.textContent="Weiß ich nicht";h.onclick=()=>{setQ(quiz.id,i,{done:true,ok:false,val:""});rerender(box,quiz,q,i)};r.appendChild(h)}
+    box.appendChild(r);
+    if(s.done) fb(box,s.ok,esc(q.ex)+(s.warn?`<span class="warn">Achtung Akzent/ñ: Richtig geschrieben ist es „${esc(q.acc[0])}“. In der Arbeit kann ein fehlender Akzent als Fehler zählen.</span>`:""));
+  }
+  else if(q.t==="order"){
+    const order=seededShuffle(q.items,i*5+quiz.id.length*3+2);
+    const picks=s.picks||{};
+    order.forEach(oi=>{
+      const row=document.createElement("div");row.className="order-item";
+      const sel=document.createElement("select");sel.id=`o-${quiz.id}-${i}-${oi}`;sel.disabled=!!s.done;sel.setAttribute("aria-label","Position");
+      sel.innerHTML=`<option value="">–</option>`+q.items.map((_,k)=>`<option value="${k}">${k+1}</option>`).join("");
+      if(picks[oi]!==undefined) sel.value=picks[oi];
+      sel.onchange=()=>{const p={...(qState(quiz.id,i)||{}).picks};p[oi]=sel.value===""?undefined:+sel.value;state[quiz.id]=state[quiz.id]||{};state[quiz.id][i]={picks:p};save();rerender(box,quiz,q,i)};
+      const sp=document.createElement("span");sp.textContent=q.items[oi];
+      if(s.done){sp.style.color=picks[oi]===oi?"var(--ok)":"var(--bad)"}
+      row.append(sel,sp);box.appendChild(row);
+    });
+    if(!s.done){const r=document.createElement("div");r.className="row";const c=document.createElement("button");c.className="btn";c.textContent="Prüfen";
+      c.disabled=q.items.some((_,k)=>picks[k]===undefined);
+      c.onclick=()=>{const ok=q.items.every((_,k)=>picks[k]===k);setQ(quiz.id,i,{done:true,ok,picks});rerender(box,quiz,q,i)};r.appendChild(c);box.appendChild(r);}
+    else fb(box,s.ok,"Richtige Reihenfolge:<ol style='margin:.3rem 0;padding-left:1.3rem'>"+q.items.map(x=>`<li>${esc(x)}</li>`).join("")+"</ol>"+esc(q.ex));
+  }
+  else if(q.t==="open"){
+    const ta=document.createElement("textarea");ta.id=`t-${quiz.id}-${i}`;ta.lang="es";ta.placeholder="Deine Antwort (in der Arbeit in ganzen Sätzen)";ta.value=s.val||"";
+    ta.oninput=()=>{state[quiz.id]=state[quiz.id]||{};state[quiz.id][i]={...(state[quiz.id][i]||{}),val:ta.value};save()};
+    box.appendChild(ta);
+    const r=document.createElement("div");r.className="row";const c=document.createElement("button");c.className="btn"+(s.shown?" ghost":"");c.textContent=s.shown?"Musterlösung ausblenden":"Musterlösung zeigen";
+    c.onclick=()=>{const cur=qState(quiz.id,i)||{};state[quiz.id]=state[quiz.id]||{};state[quiz.id][i]={...cur,val:ta.value,shown:!cur.shown};save();rerender(box,quiz,q,i)};
+    r.appendChild(c);box.appendChild(r);
+    if(s.shown){
+      const d=document.createElement("div");d.className="fb info model";d.innerHTML=`<b class="v">Musterlösung</b>${q.model}<div class="grade">${esc(q.grade)}</div>`;
+      const sr=document.createElement("div");sr.className="selfrate";sr.innerHTML=`<span style="color:var(--muted);font-size:.85rem;align-self:center">Meine Antwort war:</span>`;
+      ["fast alles drin","das Wichtigste drin","große Lücken"].forEach(lbl=>{const b=document.createElement("button");b.textContent=lbl;if(s.self===lbl)b.classList.add("on");
+        b.onclick=()=>{const cur=qState(quiz.id,i)||{};state[quiz.id]=state[quiz.id]||{};state[quiz.id][i]={...cur,self:lbl};save();rerender(box,quiz,q,i)};sr.appendChild(b)});
+      d.appendChild(sr);box.appendChild(d);
+    }
+  }
+  return box;
+}
+function rerender(box,quiz,q,i){box.replaceWith(renderQ(quiz,q,i));}
+
+function gradeHint(p){
+  if(p>=92) return "Sehr gut, das entspricht etwa dem Niveau einer 1,3 oder besser.";
+  if(p>=85) return "Gut dabei, etwa 1,7-Niveau. Lies die Erklärungen der falschen Antworten noch einmal.";
+  if(p>=78) return "Etwa 2,0-Niveau. Wiederhole die falschen Aufgaben vor der Arbeit noch einmal.";
+  return "Hier lohnt sich Wiederholen: Erklärungen lesen, dann die Runde zurücksetzen und neu starten.";
+}
+function renderScore(){
+  const quiz=QUIZZES.find(q=>q.id===current); const el=$("#score"); el.innerHTML="";
+  const box=document.createElement("div");box.className="score";
+  if(quiz.id==="probe"){
+    const n=quiz.qs.length; const shown=quiz.qs.filter((_,i)=>(qState(quiz.id,i)||{}).self).length;
+    box.innerHTML=`<span class="big">${shown}/${n}</span><span>Aufgaben selbst bewertet</span><span class="hint">Tipp für Eltern: Lasst Leo zwei Minuten frei auf Spanisch erzählen, was er am Wochenende machen wird und wie das Wetter wird. Wer das ohne Zettel schafft, ist gut vorbereitet für die Schreibaufgabe.</span>`;
+  } else {
+    const t=tally(quiz); const p=t.done?Math.round(t.ok/t.total*100):0;
+    box.innerHTML=`<span class="big">${t.ok}/${t.total}</span><span>richtig · ${t.done} von ${t.total} beantwortet</span>`+(t.done===t.total?`<span class="hint">${p} %: ${gradeHint(p)}</span>`:`<span class="hint">Beantworte alle Aufgaben, dann gibt es eine Einschätzung.</span>`);
+  }
+  const r=document.createElement("button");r.className="btn ghost";r.textContent="Runde zurücksetzen";r.style.marginLeft="auto";
+  r.onclick=()=>{delete state[quiz.id];save();render()};box.appendChild(r);
+  el.appendChild(box);
+}
+function render(){
+  renderTabs();
+  try{if(canSpeak) speechSynthesis.cancel()}catch(e){}
+  const quiz=QUIZZES.find(q=>q.id===current); const p=$("#panel"); p.innerHTML="";
+  const h=document.createElement("h2");h.textContent=quiz.title.replace(/^\d · /,"");p.appendChild(h);
+  const intro=document.createElement("p");intro.className="intro";intro.textContent=quiz.intro;p.appendChild(intro);
+  quiz.qs.forEach((q,i)=>p.appendChild(renderQ(quiz,q,i)));
+  renderScore();
+}
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(QUIZZES.some(q=>q.id===h)){current=h;render()}});
+render();
+</script>
+</body>
+</html>
