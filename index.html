@@ -82,6 +82,25 @@ textarea{width:100%;min-height:110px;resize:vertical}
 details.tx{margin:-.3rem 0 .8rem;font-size:.95rem}
 details.tx summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:.88rem}
 details.tx div{margin-top:.4rem;padding:.5rem .7rem;border-left:3px solid var(--gold);background:var(--bg);border-radius:6px;font-style:italic}
+.voc .vset{display:grid;gap:8px;margin-bottom:1rem}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chips .lbl{font-size:.85rem;color:var(--muted);font-weight:600;margin-right:2px}
+.chips button{font:600 .85rem var(--body);padding:.35rem .7rem;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chips button.on{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+.vprog{font-size:.92rem;color:var(--muted);margin-bottom:1rem}
+.vprog .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:.4rem}
+.vprog .bar span{display:block;height:100%;background:var(--ok)}
+.vprompt{font-family:var(--display);font-size:1.6rem;margin:.4rem 0 .2rem;line-height:1.25}
+.ves{font-weight:700}
+.vlist{margin-top:1.2rem}
+.vlist summary{cursor:pointer;color:var(--accent);font-weight:600}
+.vlist h3{font-size:1.15rem;margin:1rem 0 .3rem}
+.vlist table{width:100%;border-collapse:collapse;font-size:.92rem}
+.vlist td{padding:.25rem .4rem;border-bottom:1px solid var(--line);vertical-align:top}
+.vlist td:first-child{width:1.4rem;text-align:center}
+.vlist tr.m td:first-child{color:var(--ok)} .vlist tr.x td:first-child{color:var(--bad)}
+.vlist sup{color:var(--gold);font-weight:700}
+.vlist .note{font-size:.85rem;color:var(--muted)}
 footer{color:var(--muted);font-size:.88rem;margin-top:2rem;border-top:1px solid var(--line);padding-top:1rem}
 @media (prefers-reduced-motion:no-preference){.fb{animation:pop .18s ease-out}@keyframes pop{from{transform:translateY(-3px);opacity:.4}}}
 </style>
@@ -91,13 +110,13 @@ footer{color:var(--muted);font-size:.88rem;margin-top:2rem;border-top:1px solid 
   <header>
     <span class="eyebrow">Spanisch · Klasse 7 · Klassenarbeit am Mi, 2.12.2026</span>
     <h1>¿Qué vas a hacer el fin de semana?</h1>
-    <p class="lead">Fünf Übungsrunden zur Checkliste: Hörverstehen, ir a + Infinitiv, Adjektive und Schule, Hobbys · Wochentage · Wetter, und zum Schluss eine Probearbeit mit Schreibaufgaben. Antworten werden sofort geprüft; jede Antwort hat eine Erklärung.</p>
+    <p class="lead">Ein Vokabeltrainer mit allen Vokabeln aus dem Buch (S. 154–159) und fünf Übungsrunden zur Checkliste: Hörverstehen, ir a + Infinitiv, Adjektive und Schule, Hobbys · Wochentage · Wetter, und zum Schluss eine Probearbeit mit Schreibaufgaben. Antworten werden sofort geprüft; jede Antwort hat eine Erklärung.</p>
   </header>
   <nav id="tabs" role="tablist"></nav>
   <main id="panel"></main>
   <div id="score"></div>
   <footer>
-    Grundlage: Checkliste zur Klassenarbeit Spa1, KA 2 (Hörverstehen; futuro con ir a + infinitivo; concordancia de los adjetivos; Hobbys und Aktivitäten; Wochentage und Wetter; Unidad 2 primer paso; Schreiben über Schule, Wetter und Wochenendpläne). Die Buchseiten (libro S. 20 Nr. 2–4, S. 21 Nr. 5), die Vokabelkopie und die Vokabeln von Unidad 2 lagen nicht vor. Die Aufgaben folgen deshalb dem üblichen Anfänger-Wortschatz (Niveau A1) zu diesen Themen. Bitte die Buchaufgaben und die Vokabelliste trotzdem noch einmal durchgehen.<br>
+    Grundlage: Checkliste zur Klassenarbeit Spa1, KA 2 (Hörverstehen; futuro con ir a + infinitivo; concordancia de los adjetivos; Hobbys und Aktivitäten; Wochentage und Wetter; Unidad 2 primer paso; Schreiben über Schule, Wetter und Wochenendpläne). Vokabeln: Vocabulario im Buch S. 154–159 (Unidad 4, 5 und 6), vollständig im Vokabeltrainer. Bei einigen Einträgen auf S. 155 und S. 157 war auf dem Foto der Anfang abgeschnitten; sie sind nach dem Zusammenhang ergänzt und in der Wortliste mit ? markiert. Die Buchaufgaben (S. 20 Nr. 2–4, S. 21 Nr. 5) und die Vokabelkopie lagen nicht vor; die Übungsrunden nutzen dafür den Buchwortschatz und den üblichen Anfänger-Stoff.<br>
     Hörtexte: Sie werden von der Sprachausgabe des Browsers vorgelesen. Klingt die Stimme nicht spanisch, kann jemand den Text vorlesen (er steht unter „Text anzeigen“).<br>
     Notenhinweis: Die Prozent-Einschätzung ist nur eine grobe Orientierung, keine offizielle Notentabelle.
   </footer>
@@ -105,6 +124,8 @@ footer{color:var(--muted);font-size:.88rem;margin-top:2rem;border-top:1px solid 
 
 <script>
 const QUIZZES = [
+{ id:"vokabeln-alle", title:"★ Vokabeltrainer", short:"Vokabeln", custom:true,
+  intro:"Leo muss jede Vokabel können. Hier sind alle Vokabeln aus dem Buch (S. 154–159). Deutsch → Spanisch wird getippt und geprüft (Nomen mit Artikel!), Spanisch → Deutsch sagst du dir im Kopf und bewertest dich ehrlich. Was du nicht weißt, kommt nach ein paar Karten wieder.", qs:[]},
 { id:"hoeren", title:"1 · Hörverstehen", short:"Hören",
   intro:"Checkliste Punkt 1: Hörverstehen. Drück auf ▶ Anhören (so oft du willst, in der Arbeit hörst du meistens zweimal). Lies den Text erst nach dem Antworten. Für eine 1,3 musst du auch Details verstehen: Tage, Uhrzeiten, Gründe mit „porque“.",
   qs:[
@@ -137,6 +158,8 @@ const QUIZZES = [
   {t:"fill", q:"Übersetze: Ich werde die Hausaufgaben machen.", ph:"ganzer Satz auf Spanisch", acc:["voy a hacer los deberes","yo voy a hacer los deberes","voy a hacer mis deberes","yo voy a hacer mis deberes","voy a hacer deberes"], ex:"(Yo) voy a hacer los deberes. hacer los deberes = die Hausaufgaben machen. „yo“ kann man weglassen, weil „voy“ schon zeigt, wer es ist."},
   {t:"order", q:"Bring die Satzteile in die richtige Reihenfolge: Am Sonntag werden meine Eltern die Oma besuchen.", items:["El domingo","mis padres","van","a","visitar","a la abuela"], ex:"El domingo mis padres van a visitar a la abuela. Das zweite „a“ (a la abuela) steht, weil man eine Person besucht (persönliches a)."},
   {t:"mc", q:"Welche Zeitangabe passt NICHT zu ir a + Infinitiv?", o:["ayer","mañana","el fin de semana","esta tarde"], a:0, ex:"ayer = gestern, das ist Vergangenheit. Für die Zukunft: mañana (morgen), el fin de semana (am Wochenende), esta tarde (heute Nachmittag), el próximo lunes (nächsten Montag)."},
+  {t:"mc", tag:"Buch S. 156", q:"Welcher Satz heißt „Ich muss lernen.“?", o:["Tengo que aprender.","Voy a aprender.","Quiero aprender.","Puedo aprender."], a:0, ex:"tener que + Infinitiv = müssen. Voy a aprender = ich werde lernen, quiero aprender = ich will lernen (querer, -ie-), puedo aprender = ich kann lernen (poder, -ue-). Alle vier Muster: konjugiertes Verb + Infinitiv."},
+  {t:"fill", tag:"Buch S. 156", q:"Übersetze: Am Samstagvormittag werden wir ins Einkaufszentrum gehen.", ph:"ganzer Satz auf Spanisch", acc:["el sábado por la mañana vamos a ir al centro comercial","el sábado por la mañana nosotros vamos a ir al centro comercial","vamos a ir al centro comercial el sábado por la mañana"], ex:"El sábado por la mañana vamos a ir al centro comercial. por la mañana = am Vormittag, el centro comercial = das Einkaufszentrum, a + el = al."},
   {t:"fill", q:"Verneine den Satz: Voy a ir al cine.", ph:"verneinter Satz", acc:["no voy a ir al cine","yo no voy a ir al cine"], ex:"No voy a ir al cine. Das „no“ steht vor der Form von ir."},
   ]},
 
@@ -154,6 +177,12 @@ const QUIZZES = [
   {t:"multi", q:"Welche Sätze sind korrekt? (mehrere richtig)", o:["Las chicas son divertidas.","Mi hermano es alta.","Tengo una mochila azul.","Los libros son nuevos.","La profesora es simpático."], a:[0,2,3], ex:"Richtig: divertidas (f Pl.), azul (Adjektive auf -l sind für m und f gleich), nuevos (m Pl.). Falsch: Mi hermano es alto. La profesora es simpática."},
   {t:"mc", q:"En mi instituto ___ una biblioteca grande.", o:["hay","es","está","tiene"], a:0, ex:"hay = es gibt. En mi instituto hay una biblioteca, un gimnasio, una cafetería … Mit „está“ sagt man, wo etwas ist: La biblioteca está al lado del patio."},
   {t:"mc", q:"Was heißt „el recreo“?", o:["die Pause","der Schulhof","der Stundenplan","das Klassenzimmer"], a:0, ex:"el recreo = die Pause. el patio = der Schulhof, el horario = der Stundenplan, la clase / el aula = das Klassenzimmer."},
+  {t:"mc", tag:"Buch S. 155", q:"Was heißt „el estuche“?", o:["das Federmäppchen","der Ordner","das Heft","der Kugelschreiber"], a:0, ex:"el estuche = das Federmäppchen. la carpeta = der Ordner, el cuaderno = das Heft, el bolígrafo = der Kugelschreiber, el lápiz (los lápices) = der Bleistift."},
+  {t:"fill", tag:"Buch S. 155", q:"der Kugelschreiber → ___ (mit Artikel)", acc:["el bolígrafo","el boli"], ex:"el bolígrafo (kurz: el boli). Achte auf den Akzent auf dem i."},
+  {t:"mc", tag:"Buch S. 155", q:"Wie heißt das Schulfach Kunst in Spanien?", o:["la Expresión Plástica","la Educación Física","las Ciencias Naturales","la Lengua Castellana y Literatura"], a:0, ex:"Kunst = la Expresión Plástica. Sport = la Educación Física, Naturkunde = las Ciencias Naturales, Spanisch (wie Deutsch bei uns) = la Lengua Castellana y Literatura, Mathe = las Matemáticas, Geschichte und Erdkunde = la Geografía e Historia."},
+  {t:"mc", tag:"Buch S. 157", q:"unas sandalias ___ (billig)", o:["baratas","barato","baratos","barata"], a:0, ex:"las sandalias = weiblich, Plural → baratas. Gegenteil: caro, -a (teuer)."},
+  {t:"fill", tag:"Buch S. 157", q:"La falda es muy ___ (kurz).", acc:["corta"], ex:"la falda ist weiblich → corta. Gegenteil: largo, -a (lang)."},
+  {t:"mc", tag:"Buch S. 157", q:"Welches Adjektiv ist das Gegenteil von „estrecho“ (eng)?", o:["ancho","antiguo","barato","viejo"], a:0, ex:"estrecho, -a = eng ↔ ancho, -a = breit, weit. antiguo ↔ moderno, viejo ↔ nuevo, barato ↔ caro, corto ↔ largo, pequeño ↔ grande."},
   {t:"fill", q:"Übersetze: Die Lehrer sind nett.", ph:"ganzer Satz auf Spanisch", acc:["los profesores son simpáticos","los profesores son majos","los profesores son amables","los profes son simpáticos","los profes son majos"], ex:"Los profesores son simpáticos. ser + Adjektiv mit Plural-Endung -os."},
   ]},
 
@@ -173,6 +202,11 @@ const QUIZZES = [
   {t:"mc", q:"Welches Verb passt? ___ la guitarra", o:["tocar","jugar","hacer","escuchar"], a:0, ex:"tocar + Instrument: tocar la guitarra, tocar el piano. jugar geht bei Instrumenten nicht."},
   {t:"multi", q:"Welche Kombinationen sind richtig? (mehrere richtig)", o:["jugar al baloncesto","montar en bici","tocar el piano","hacer al fútbol","escuchar música","jugar la guitarra"], a:[0,1,2,4], ex:"Richtig: jugar al baloncesto, montar en bici, tocar el piano, escuchar música. Falsch: jugar al fútbol (nicht hacer), tocar la guitarra (nicht jugar)."},
   {t:"fill", q:"Ich lese gern. → Me gusta ___.", acc:["leer"], ex:"Me gusta leer. Nach me gusta steht der Infinitiv: me gusta bailar, me gusta nadar."},
+  {t:"mc", tag:"Buch S. 155", q:"¿Qué hora es? – Son las dos menos cuarto. Wie spät ist es?", o:["Viertel vor zwei","Viertel nach zwei","halb zwei","Punkt zwei"], a:0, ex:"menos cuarto = Viertel vor. y cuarto = Viertel nach, y media = halb (las dos y media = halb drei!), en punto = Punkt."},
+  {t:"mc", tag:"Buch S. 156", q:"Welches Verb heißt „klettern“?", o:["escalar","esquiar","correr","pasear"], a:0, ex:"escalar = klettern (la escalada = das Klettern). esquiar = Ski fahren, ir a correr = joggen gehen, pasear = spazieren gehen, hacer surf = surfen."},
+  {t:"fill", tag:"Buch S. 156", q:"Ski fahren → ___", acc:["esquiar"], ex:"esquiar. Yo esquío en mi tiempo libre. (Akzent in esquío!)"},
+  {t:"fill", tag:"Buch S. 156", q:"Habt ihr Lust, ins Kino zu gehen? → ¿Tenéis ___ de ir al cine?", acc:["ganas"], ex:"tener ganas de + Infinitiv = Lust haben, etwas zu tun. Antwort: ¡Vale! ¿A qué hora quedamos?"},
+  {t:"mc", tag:"Buch S. 158", q:"— No me gusta el instituto. — Mir auch nicht. Was sagst du?", o:["A mí tampoco.","A mí también.","A mí no.","A mí sí."], a:0, ex:"Auf einen verneinten Satz antwortet man mit A mí tampoco (ich auch nicht) oder A mí sí (ich schon). Auf einen bejahten Satz: A mí también (ich auch) oder A mí no (ich nicht)."},
   {t:"mc", q:"Me ___ los videojuegos.", o:["gustan","gusta","gusto","gustas"], a:0, ex:"Bei mehreren Dingen (Plural): me gustan los videojuegos. Bei einer Sache oder einem Verb: me gusta el fútbol, me gusta leer."},
   ]},
 
@@ -220,6 +254,7 @@ function qState(qid,i){state[qid]=state[qid]||{};return state[qid][i]}
 function setQ(qid,i,v){state[qid]=state[qid]||{};state[qid][i]=v;save();renderTabs();renderScore()}
 
 function tally(quiz){
+  if(quiz.custom){const t=vocTally();return {done:t.ok,ok:t.ok,total:t.total}}
   let done=0,ok=0,total=0;
   quiz.qs.forEach((q,i)=>{ if(q.t==="open") return; total++; const s=(state[quiz.id]||{})[i]; if(s&&s.done){done++; if(s.ok) ok++;} });
   return {done,ok,total};
@@ -355,15 +390,417 @@ function renderScore(){
   r.onclick=()=>{delete state[quiz.id];save();render()};box.appendChild(r);
   el.appendChild(box);
 }
+/* ---------- Vokabeltrainer: alle Vokabeln aus dem Buch, S. 154–159 ---------- */
+/* Zeilen: spanisch = deutsch. Ein ? am Anfang heißt: auf dem Foto abgeschnitten, nach dem Zusammenhang ergänzt. */
+const VOCAB_RAW=`# 4
+la tableta = das Tablet
+la mesa = der Tisch
+la tele(visión) = das Fernsehen
+el armario = der Schrank
+el espejo = der Spiegel
+la lámpara = die Lampe
+el suelo = der Boden
+la silla = der Stuhl
+aprender algo = etw. lernen
+leer algo = etw. lesen
+el cómic = der Comic
+beber algo = etw. trinken
+el zumo = der Saft
+la fruta = das Obst
+el agua (f.) = das Wasser
+comer algo = etw. essen
+el chocolate = die Schokolade
+el plátano = die Banane
+escribir algo = etw. schreiben
+el poema = das Gedicht
+ya no = nicht mehr
+con nosotros / con nosotras = mit uns
+(No) es cierto. = Das stimmt (nicht).
+hoy = heute
+en casa de alguien = bei jdm. (zu Hause)
+vivir = wohnen; leben
+guay = super; cool
+¡Silencio! = Ruhe!
+alto (adv.) = laut (Adv.)
+¿Por qué…? = Warum …?
+algo = etwas
+el castigo = die Strafe
+hacer (irr.) algo = etw. machen
+los deberes (pl.) = die Hausaufgaben
+ver (irr.) algo = etw. sehen
+seguro (adv.) = sicher (Adv.)
+mucho (adv.) = sehr; viel (Adv.)
+la clase = die Klasse
+Ya basta. = Es reicht.
+el comentario = der Kommentar
+subir algo = etw. hochladen
+la red social = das soziale Netzwerk
+saber (irr.) algo = etw. wissen
+la fiesta = die Party; das Fest
+solo = nur
+No lo sé. = Ich weiß es nicht.
+o = oder
+el hambre (f.) = der Hunger
+por cierto = übrigens
+la carne = das Fleisch
+e = und (vor i und hi)
+tampoco = auch nicht
+el bocadillo = das belegte Brötchen
+el jamón = der Schinken
+es que… = nämlich …
+la salchicha = die Wurst; das Würstchen
+rápido (adv.) = schnell (Adv.)
+a = nach; (hin) zu; auf
+# 5
+el lunes = der Montag
+el martes = der Dienstag
+el miércoles = der Mittwoch
+el jueves = der Donnerstag
+el viernes = der Freitag
+el sábado = der Samstag
+el domingo = der Sonntag
+?usar algo = etw. verwenden; etw. benutzen
+?dibujar algo = etw. zeichnen
+?la bicicleta = das Fahrrad
+?ir en bicicleta = Rad fahren
+?nadar = schwimmen
+?no hacer nada = nichts tun
+?pasear = spazieren gehen
+?pasear al perro = Gassi gehen
+?la película = der Film
+?la serie = die Serie
+?el tiempo libre = die Freizeit
+¿Qué hora es? = Wie spät ist es?
+Son las dos. = Es ist zwei Uhr.
+?menos = vor (zeitlich)
+?cuarto = ein Viertel
+?la hora = die Uhr(zeit)
+?¿A qué hora…? = Um wie viel Uhr …?
+?desayunar (algo) = (etw.) frühstücken
+la clase = der Unterricht; die Unterrichtsstunde
+cenar = zu Abend essen
+normalmente = normalerweise
+a las… / a la… = um … (Uhrzeit)
+… en punto = Punkt … (Uhrzeit)
+de la tarde = nachmittags; abends
+¡Buenas tardes! = Guten Tag! Guten Abend!
+de… a… = von … bis …
+de la mañana = morgens
+¿Cuándo…? = Wann …?
+de la noche = abends; nachts
+¡Buenas noches! = Guten Abend!; Gute Nacht!
+las Ciencias Naturales = Naturkunde (Schulfach)
+las Matemáticas = Mathematik (Schulfach)
+la Geografía e Historia = Geschichte und Erdkunde (Schulfach)
+la Lengua Castellana y Literatura = Spanisch (Schulfach, wie Deutsch bei uns)
+la Expresión Plástica = Kunst (Schulfach)
+la Educación Física = Sport (Schulfach)
+el recreo = die Pause
+la asignatura = das Unterrichtsfach
+la carpeta = der Ordner
+el lápiz, los lápices = der Bleistift
+el cuaderno = das Heft
+el bolígrafo = der Kugelschreiber
+el estuche = das Federmäppchen
+ir (irr.) = gehen; fahren
+necesitar algo = etw. brauchen
+tener que hacer algo = etw. tun müssen
+comprar algo = etw. kaufen
+primero = zuerst
+tomar algo = etw. trinken; etw. essen
+la cola = die (Menschen-)Schlange
+enorme = enorm; riesig
+esperar algo = auf etw. warten
+después de = nach (+ Nomen)
+un buen rato = eine ganze Weile
+regresar = zurückkehren
+el mensaje = die Nachricht
+increíble = unglaublich
+con tranquilidad = in Ruhe
+con nerviosismo = nervös
+al final = zum Schluss; am Ende
+la gorra = die Kappe
+tomar algo = etw. nehmen (z. B. die U-Bahn)
+el ascensor = der Aufzug
+subir a algo = auf etw. hinaufgehen; auf etw. hinauffahren
+la terraza = die Terrasse
+el helado = das (Speise-)Eis
+la heladería = die Eisdiele
+todavía = (immer) noch
+sin = ohne
+ya = schon
+¿Adónde? = Wohin?
+el fin de semana = das Wochenende; am Wochenende
+la semana = die Woche
+bailar = tanzen
+ir a correr = joggen gehen; laufen gehen
+escalar = klettern
+esquiar = Ski fahren
+hacer surf = surfen
+jugar (-ue-) a algo = etw. spielen
+el baloncesto = der Basketball
+el curso = der Kurs
+la escalada = das Klettern
+tener ganas de hacer algo = Lust haben, etw. zu tun
+¿A qué hora quedamos? = Wann treffen wir uns?
+probar (-ue-) algo = etw. (aus-)probieren
+la idea = die Idee
+¿Qué tal…? = Wie wäre es mit …?
+por la mañana = (am) Morgen; (am) Vormittag
+¡Qué pena! = Wie schade!
+poder (-ue-) hacer algo = etw. tun können; etw. tun dürfen
+?temprano = früh
+?No pasa nada. = Das macht doch nichts!
+?por la tarde = (am) Nachmittag
+?si = wenn; falls
+?querer (-ie-) (hacer) algo = etw. (tun) wollen
+?ordenar algo = etw. aufräumen
+?¡Buena idea! = Gute Idee!
+?la disculpa = die Entschuldigung; die Ausrede
+?la silla de ruedas = der Rollstuhl
+# 6
+?llevar algo = etw. tragen (Kleidung)
+?el abrigo = der Mantel
+el bañador = der Badeanzug; die Badehose
+?el bikini = der Bikini
+?la blusa = die Bluse
+?la bufanda = der Schal
+?la camisa = das Hemd
+?la camiseta = das T-Shirt
+?la chaqueta = die Jacke
+?la falda = der Rock
+las gafas de sol (pl.) = die Sonnenbrille
+?el guante = der Handschuh
+el jersey, los jerséis = der Pullover
+el pantalón = die Hose
+la sandalia = die Sandale
+el vaquero = die Jeans(hose)
+el vestido = das Kleid
+las zapatillas de deporte (pl.) = die Sportschuhe
+el calcetín = die Socke
+el mal gusto = der schlechte Geschmack
+largo, -a = lang
+elegante = elegant
+el dibujo = die Zeichnung
+antiguo, -a = alt (antik, nicht neu)
+original = originell
+normal = normal
+ancho, -a = breit; weit
+estrecho, -a = eng
+moderno, -a = modern
+nuevo, -a = neu
+viejo, -a = alt
+corto, -a = kurz
+caro, -a = teuer
+barato, -a = billig
+grande = groß
+pequeño, -a = klein
+por eso = deswegen; deshalb
+de segunda mano = gebraucht
+bueno, -a = gut
+interesante = interessant
+comentar algo = etw. meinen; etw. erwidern
+Es verdad. = Das ist wahr.
+¿Verdad? = … nicht wahr?
+contestar (algo) = antworten; etw. beantworten
+el medio ambiente = die Umwelt
+la industria = die Industrie
+contaminante = umweltschädlich
+por ejemplo = zum Beispiel
+la etiqueta = das Etikett
+la gente = die Leute
+la basura = der Müll
+el puesto = der (Verkaufs-)Stand
+el mueble = das Möbelstück
+mientras = während
+¿Cuánto cuesta…? = Wie viel kostet …?
+costar (-ue-) algo = etw. kosten
+preguntar algo = etw. fragen
+el vendedor / la vendedora = der Verkäufer / die Verkäuferin
+joven = jung
+creer algo = etw. glauben; etw. meinen
+vender algo (a) = etw. verkaufen (für)
+bonito, -a = schön
+dentro = drinnen
+raro, -a = seltsam
+otra vez = noch einmal; (schon) wieder
+el anillo = der Ring
+el oro = das Gold
+vuestro, -a = euer, eure
+el dinero = das Geld
+nuestro, -a = unser, unsere
+¿Te gusta algo? = Gefällt dir etw.? Magst du etw.?
+decorar algo = etw. dekorieren; etw. schmücken
+la receta = das Rezept
+preparar algo = etw. zubereiten; etw. vorbereiten
+la comida = das Essen
+la invitación = die Einladung
+la lista = die Liste
+limpiar algo = etw. putzen; sauber machen
+Me gusta algo. = Mir gefällt etw.; Ich mag etw.
+A mí no. = Mir nicht.; Ich nicht.
+A mí sí. = Mir schon.; Ich schon.
+A mí también. = Mir auch.; Ich auch.
+A mí tampoco. = Mir auch nicht.; Ich auch nicht.
+la imaginación = die Vorstellung; die Fantasie
+poco, -a = wenig
+el ingrediente = die Zutat
+el plato = das Gericht; der Gang
+divertido, -a = lustig
+el enlace = der Link
+la hamburguesa = der (Ham-)Burger; die Frikadelle
+el pescado = der Fisch
+el huevo = das Ei
+la aceituna = die Olive
+la verdura = das Gemüse
+la zanahoria = die Karotte
+el brócoli = der Brokkoli
+mucho, -a = viel
+la pasta = die Nudeln
+la salsa = die Soße
+la albahaca = das Basilikum
+la galleta = der Keks
+la crema = die Creme
+el pan = das Brot
+el salami = die Salami
+el pepino = die Gurke
+la patata frita = der Kartoffelchip
+el agua mineral (f.) = das Mineralwasser
+la naranja = die Orange`;
+
+const VOCAB=[];
+(()=>{let u="";VOCAB_RAW.split("\n").forEach(line=>{line=line.trim();if(!line)return;if(line[0]==="#"){u=line.slice(1).trim();return}
+  let guess=false;if(line[0]==="?"){guess=true;line=line.slice(1)}
+  const [es,de]=line.split(" = ");VOCAB.push({id:VOCAB.length,u,es:es.trim(),de:de.trim(),guess})})})();
+
+const vnorm=s=>s.toLowerCase().replace(/[¿?¡!.,;:…]/g," ").replace(/\s+/g," ").trim();
+/* Alle Schreibweisen, die als richtig gelten: Klammer-Zusätze optional, "algo"/"alguien" optional, -o/-a beide, Alternativen mit / */
+function esVariants(es){
+  let out=new Set();
+  const alts=es.split(" / ");
+  alts.forEach(a=>{
+    a=a.replace(/…/g,"").trim();
+    const first=a.split(",")[0].trim();
+    const m=a.match(/^(.*)o, -a$/);
+    const bases=m?[m[1]+"o",m[1]+"a"]:[first];
+    bases.forEach(b=>{
+      let forms=[b];
+      // Klammern: jeweils weglassen oder Inhalt behalten
+      for(let k=0;k<4;k++){const nf=[];forms.forEach(f=>{const mm=f.match(/\(([^)]*)\)/);if(!mm){nf.push(f);return}
+        nf.push(f.replace(mm[0],""));if(!/^-|\.$/.test(mm[1])) nf.push(f.replace(mm[0],mm[1]));});forms=nf}
+      forms.forEach(f=>{const n=vnorm(f);out.add(n);out.add(vnorm(n.replace(/\b(algo|alguien)\b/g,"")));out.add(vnorm(n.replace(/\b(hacer )?algo$/,"")));});
+    });
+  });
+  out.delete("");return out;
+}
+VOCAB.forEach(v=>{v.vars=esVariants(v.es);v.deParts=v.de.split(";").map(x=>vnorm(x.replace(/\(.*?\)/g,"").replace(/\betw\b|\bjdm\b/g,""))).filter(Boolean)});
+function sameMeaning(v){return VOCAB.filter(w=>w!==v&&w.deParts.some(p=>v.deParts.includes(p)))}
+
+function vocState(){state.__voc=state.__voc||{w:{},set:{units:["4","5","6"],dir:"de-es",only:false}};return state.__voc}
+function wState(id){const vs=vocState();vs.w[id]=vs.w[id]||{s:0,x:0,m:false};return vs.w[id]}
+function vocPool(){const vs=vocState();return VOCAB.filter(v=>vs.set.units.includes(v.u)&&!wState(v.id).m&&(!vs.set.only||wState(v.id).x>0))}
+function vocTally(){const vs=vocState();const sel=VOCAB.filter(v=>vs.set.units.includes(v.u));return {ok:sel.filter(v=>wState(v.id).m).length,total:sel.length}}
+
+let vq=null, vcur=null; // Warteschlange und aktuelle Karte (nur im Speicher)
+function vocBuild(){const p=vocPool();vq=p.map(v=>v.id);for(let i=vq.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[vq[i],vq[j]]=[vq[j],vq[i]]}vcur=null}
+function vocNext(){if(!vq) vocBuild(); if(!vq.length){vcur=null;return}
+  const vs=vocState();const dir=vs.set.dir==="mix"?(Math.random()<.5?"de-es":"es-de"):vs.set.dir;
+  vcur={id:vq[0],dir,phase:"ask"}}
+function vocAnswer(ok){const w=wState(vcur.id);const id=vq.shift();
+  if(ok){w.s++; if(w.s>=2){w.m=true} else vq.splice(Math.min(vq.length,6+Math.floor(Math.random()*4)),0,id);}
+  else{w.s=0;w.x++;vq.splice(Math.min(vq.length,3),0,id);}
+  save();renderTabs();}
+
+function renderTrainer(p){
+  const vs=vocState();
+  const wrap=document.createElement("div");wrap.className="voc";
+  // Einstellungen
+  const set=document.createElement("div");set.className="vset";
+  const uRow=document.createElement("div");uRow.className="chips";uRow.innerHTML=`<span class="lbl">Kapitel:</span>`;
+  ["4","5","6"].forEach(u=>{const b=document.createElement("button");b.type="button";b.textContent="Unidad "+u+" ("+VOCAB.filter(v=>v.u===u).length+")";b.className=vs.set.units.includes(u)?"on":"";
+    b.onclick=()=>{const s=new Set(vs.set.units);s.has(u)?s.delete(u):s.add(u);if(!s.size)return;vs.set.units=[...s].sort();save();vocBuild();render()};uRow.appendChild(b)});
+  const dRow=document.createElement("div");dRow.className="chips";dRow.innerHTML=`<span class="lbl">Richtung:</span>`;
+  [["de-es","Deutsch → Spanisch (tippen)"],["es-de","Spanisch → Deutsch"],["mix","gemischt"]].forEach(([k,l])=>{const b=document.createElement("button");b.type="button";b.textContent=l;b.className=vs.set.dir===k?"on":"";
+    b.onclick=()=>{vs.set.dir=k;save();vcur=null;render()};dRow.appendChild(b)});
+  const oRow=document.createElement("div");oRow.className="chips";
+  const ob=document.createElement("button");ob.type="button";ob.className=vs.set.only?"on":"";const nx=VOCAB.filter(v=>vs.set.units.includes(v.u)&&wState(v.id).x>0&&!wState(v.id).m).length;
+  ob.textContent="Nur meine Fehler üben ("+nx+")";ob.onclick=()=>{vs.set.only=!vs.set.only;save();vocBuild();render()};oRow.appendChild(ob);
+  set.append(uRow,dRow,oRow);wrap.appendChild(set);
+  // Fortschritt
+  const t=vocTally();const pr=document.createElement("div");pr.className="vprog";
+  pr.innerHTML=`<div class="bar"><span style="width:${t.total?Math.round(t.ok/t.total*100):0}%"></span></div><div><b>${t.ok} von ${t.total}</b> Vokabeln sicher. Eine Vokabel ist sicher, wenn du sie zweimal hintereinander richtig hattest. Fehler kommen nach ein paar Karten wieder.</div>`;
+  wrap.appendChild(pr);
+  // Karte
+  if(!vcur) vocNext();
+  const card=document.createElement("section");card.className="q vcard";
+  if(!vcur){
+    card.innerHTML=`<p class="qt">${vs.set.only?"Keine offenen Fehler mehr in diesen Kapiteln. Stark!":"Alle Vokabeln in diesen Kapiteln sind sicher. ¡Muy bien!"}</p>`;
+    const r=document.createElement("div");r.className="row";const b=document.createElement("button");b.className="btn";b.textContent="Alle nochmal üben";
+    b.onclick=()=>{VOCAB.filter(v=>vs.set.units.includes(v.u)).forEach(v=>{const w=wState(v.id);w.m=false;w.s=0});vs.set.only=false;save();vocBuild();render()};r.appendChild(b);card.appendChild(r);
+  } else {
+    const v=VOCAB[vcur.id];const w=wState(v.id);
+    const meta=`<div class="num">Unidad ${v.u}${w.x?`<span class="tag">schon ${w.x}× falsch</span>`:""} · noch ${vq.length} im Stapel</div>`;
+    const say=()=>speak(v.es.replace(/\(.*?\)/g,"").replace(/\balgo\b/g,"").replace(/, -a$/,""),0.85);
+    if(vcur.dir==="de-es"){
+      card.innerHTML=meta+`<p class="vprompt">${esc(v.de)}</p>`;
+      const r=document.createElement("div");r.className="row";
+      const inp=document.createElement("input");inp.type="text";inp.lang="es";inp.placeholder="auf Spanisch, Nomen mit Artikel";inp.autocomplete="off";inp.setAttribute("autocapitalize","off");inp.setAttribute("spellcheck","false");
+      const c=document.createElement("button");c.className="btn";c.textContent="Prüfen";
+      const h=document.createElement("button");h.className="btn ghost";h.textContent="Weiß ich nicht";
+      const fbBox=document.createElement("div");
+      const finish=(ok,msg)=>{inp.disabled=c.disabled=h.disabled=true;vcur.phase="done";vocAnswer(ok);
+        const others=sameMeaning(v).map(x=>x.es);
+        fb(fbBox,ok,`<span class="ves">${esc(v.es)}</span> = ${esc(v.de)}`+(msg?`<span class="warn">${msg}</span>`:"")+(others.length?`<br><small>Gleiche Bedeutung: ${others.map(esc).join(", ")}</small>`:""));
+        const nr=document.createElement("div");nr.className="row";const sb=document.createElement("button");sb.className="btn ghost";sb.textContent="🔊 Anhören";sb.onclick=say;
+        const nb=document.createElement("button");nb.className="btn";nb.textContent="Weiter (Enter)";nb.onclick=()=>{vocNext();render()};nr.append(nb,sb);fbBox.appendChild(nr);
+        setTimeout(()=>nb.focus(),0); say();};
+      const go=()=>{const a=vnorm(inp.value);if(!a)return;
+        const pool=[v,...sameMeaning(v)];
+        if(pool.some(x=>x.vars.has(a))) return finish(true,"");
+        if(pool.some(x=>[...x.vars].some(y=>deacc(y)===deacc(a)))) return finish(true,"Achte auf Akzente/ñ: „"+esc(v.es)+"“.");
+        if(pool.some(x=>[...x.vars].some(y=>/^(el|la|los|las) /.test(y)&&y.replace(/^(el|la|los|las) /,"")===a))) return finish(false,"Der Artikel fehlt. Lern Nomen immer mit el/la, das wird in der Arbeit gebraucht.");
+        if(pool.some(x=>[...x.vars].some(y=>/^(el|la|los|las) /.test(y)&&deacc(y.replace(/^(el|la|los|las) /,""))===deacc(a.replace(/^(el|la|los|las) /,""))))) return finish(false,"Fast: Der Artikel stimmt nicht (el oder la?).");
+        finish(false,"Du hattest: „"+esc(inp.value)+"“.")};
+      c.onclick=go;inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();e.stopPropagation();go()}};h.onclick=()=>finish(false,"");
+      r.append(inp,c,h);card.appendChild(r);card.appendChild(fbBox);
+      setTimeout(()=>{try{inp.focus({preventScroll:true})}catch(e){}},0);
+    } else {
+      card.innerHTML=meta+`<p class="vprompt ves">${esc(v.es)}</p>`;
+      const r=document.createElement("div");r.className="row";
+      const sb=document.createElement("button");sb.className="btn ghost";sb.textContent="🔊 Anhören";sb.onclick=say;
+      const show=document.createElement("button");show.className="btn";show.textContent="Lösung zeigen (Enter)";
+      const fbBox=document.createElement("div");
+      show.onclick=()=>{show.remove();vcur.phase="shown";
+        const d=document.createElement("div");d.className="fb info";d.innerHTML=`<b class="v">${esc(v.de)}</b>Sag es dir erst im Kopf, dann ehrlich bewerten.`;fbBox.appendChild(d);
+        const rr=document.createElement("div");rr.className="row";
+        const yes=document.createElement("button");yes.className="btn";yes.textContent="✓ Gewusst";yes.onclick=()=>{vocAnswer(true);vocNext();render()};
+        const no=document.createElement("button");no.className="btn ghost";no.textContent="✗ Nicht gewusst";no.onclick=()=>{vocAnswer(false);vocNext();render()};
+        rr.append(yes,no);fbBox.appendChild(rr);setTimeout(()=>yes.focus(),0)};
+      r.append(show,sb);card.appendChild(r);card.appendChild(fbBox);setTimeout(()=>{try{show.focus({preventScroll:true})}catch(e){}},0);
+    }
+  }
+  wrap.appendChild(card);
+  // Wortliste
+  const det=document.createElement("details");det.className="vlist";
+  det.innerHTML=`<summary>Ganze Wortliste anzeigen (${VOCAB.length} Vokabeln)</summary>`+["4","5","6"].map(u=>`<h3>Unidad ${u}</h3><table>`+VOCAB.filter(v=>v.u===u).map(v=>{const w=wState(v.id);return `<tr class="${w.m?"m":w.x?"x":""}"><td>${w.m?"✓":w.x?"✗":""}</td><td class="ves">${esc(v.es)}${v.guess?" <sup title='auf dem Foto abgeschnitten, bitte im Buch prüfen'>?</sup>":""}</td><td>${esc(v.de)}</td></tr>`}).join("")+`</table>`).join("")+`<p class="note">✓ = sicher, ✗ = schon einmal falsch. Mit ? markiert: Auf dem Foto war der Anfang abgeschnitten; bitte im Buch nachsehen.</p>`;
+  wrap.appendChild(det);
+  const rs=document.createElement("div");rs.className="row";const rb=document.createElement("button");rb.className="btn ghost";rb.textContent="Vokabel-Fortschritt zurücksetzen";
+  rb.onclick=()=>{if(confirm("Fortschritt im Vokabeltrainer wirklich löschen?")){delete state.__voc;save();vocBuild();render()}};rs.appendChild(rb);wrap.appendChild(rs);
+  p.appendChild(wrap);
+}
+
 function render(){
   renderTabs();
   try{if(canSpeak) speechSynthesis.cancel()}catch(e){}
   const quiz=QUIZZES.find(q=>q.id===current); const p=$("#panel"); p.innerHTML="";
-  const h=document.createElement("h2");h.textContent=quiz.title.replace(/^\d · /,"");p.appendChild(h);
+  const h=document.createElement("h2");h.textContent=quiz.title.replace(/^(\d|★) · ?/,"").replace(/^★ /,"");p.appendChild(h);
   const intro=document.createElement("p");intro.className="intro";intro.textContent=quiz.intro;p.appendChild(intro);
+  if(quiz.custom){renderTrainer(p);$("#score").innerHTML="";return}
   quiz.qs.forEach((q,i)=>p.appendChild(renderQ(quiz,q,i)));
   renderScore();
 }
+document.addEventListener("keydown",e=>{if(e.key!=="Enter"||!vcur||vcur.phase!=="done")return;const q=QUIZZES.find(x=>x.id===current);if(!q||!q.custom)return;
+  const t=document.activeElement;if(t&&(t.tagName==="BUTTON"||t.tagName==="INPUT"&&!t.disabled))return;e.preventDefault();vocNext();render()});
 window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(QUIZZES.some(q=>q.id===h)){current=h;render()}});
 render();
 </script>
